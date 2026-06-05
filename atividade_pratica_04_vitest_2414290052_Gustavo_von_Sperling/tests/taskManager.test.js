@@ -4,6 +4,7 @@ import {
   createTask,
   resetId,
   addTask,
+  toggleTask,
 } from '../src/taskManager.js';
 
 describe('validateTitle', () => {
@@ -92,5 +93,42 @@ describe('addTask', () => {
     expect(() => addTask([], '')).toThrow('Titulo invalido');
     expect(() => addTask([], null)).toThrow('Titulo invalido');
     expect(() => addTask([], 'ab')).toThrow('Titulo invalido');
+  });
+});
+
+describe('toggleTask', () => {
+  beforeEach(() => {
+    resetId();
+  });
+
+  it('deve marcar uma tarefa pendente como concluida', () => {
+    const task = createTask('Tarefa pendente');
+    const toggled = toggleTask(task);
+
+    expect(toggled.completed).toBe(true);
+  });
+
+  it('deve desmarcar uma tarefa concluida', () => {
+    const task = createTask('Tarefa pendente');
+    const completed = toggleTask(task);
+    const pending = toggleTask(completed);
+
+    expect(pending.completed).toBe(false);
+  });
+
+  it('deve manter id e titulo inalterados', () => {
+    const task = createTask('Minha tarefa');
+    const toggled = toggleTask(task);
+
+    expect(toggled.id).toBe(task.id);
+    expect(toggled.title).toBe(task.title);
+  });
+
+  it('deve retornar um novo objeto sem modificar o original', () => {
+    const task = createTask('Tarefa original');
+    const toggled = toggleTask(task);
+
+    expect(toggled).not.toBe(task);
+    expect(task.completed).toBe(false);
   });
 });
