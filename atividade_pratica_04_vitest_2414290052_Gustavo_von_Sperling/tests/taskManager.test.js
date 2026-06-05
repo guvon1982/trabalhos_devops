@@ -12,6 +12,7 @@ import {
   countPending,
   validatePriority,
   filterByPriority,
+  isDuplicate,
 } from '../src/taskManager.js';
 
 describe('validateTitle', () => {
@@ -345,5 +346,41 @@ describe('prioridade das tarefas', () => {
 
     expect(result).toHaveLength(2);
     result.forEach((task) => expect(task.priority).toBe('high'));
+  });
+});
+
+describe('duplicidade de tarefas', () => {
+  beforeEach(() => {
+    resetId();
+  });
+
+  it('deve identificar tarefa duplicada com mesmo titulo', () => {
+    const tasks = [{ title: 'Estudar' }];
+
+    expect(isDuplicate(tasks, 'Estudar')).toBe(true);
+  });
+
+  it('deve identificar tarefa duplicada ignorando maiusculas e minusculas', () => {
+    const tasks = [{ title: 'Estudar' }];
+
+    expect(isDuplicate(tasks, 'estudar')).toBe(true);
+  });
+
+  it('deve identificar tarefa duplicada ignorando espacos extras', () => {
+    const tasks = [{ title: 'Estudar' }];
+
+    expect(isDuplicate(tasks, '  Estudar  ')).toBe(true);
+  });
+
+  it('deve retornar false quando nao houver duplicidade', () => {
+    const tasks = [{ title: 'Estudar' }];
+
+    expect(isDuplicate(tasks, 'Trabalhar')).toBe(false);
+  });
+
+  it('deve lancar erro ao adicionar tarefa duplicada', () => {
+    const tasks = addTask([], 'Estudar');
+
+    expect(() => addTask(tasks, 'estudar')).toThrow('Tarefa duplicada');
   });
 });
