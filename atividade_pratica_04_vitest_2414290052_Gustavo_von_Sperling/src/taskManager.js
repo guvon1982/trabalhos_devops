@@ -77,3 +77,10 @@ export function isDuplicate(tasks, title) {
 
   return tasks.some((task) => task.title.trim().toLowerCase() === normalizedTitle);
 }
+
+export function sortTasks(tasks) {
+  return [
+    ...tasks.filter((task) => !task.completed),
+    ...tasks.filter((task) => task.completed),
+  ];
+}
