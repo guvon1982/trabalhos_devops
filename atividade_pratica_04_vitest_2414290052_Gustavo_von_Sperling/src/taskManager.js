@@ -8,11 +8,12 @@ export function validateTitle(title) {
   return typeof title === 'string' && title.trim().length >= 3;
 }
 
-export function createTask(title) {
+export function createTask(title, priority = 'medium') {
   return {
     id: nextId++,
     title: title.trim(),
     completed: false,
+    priority,
   };
 }
 
@@ -57,4 +58,12 @@ export function countCompleted(tasks) {
 
 export function countPending(tasks) {
   return tasks.filter((task) => !task.completed).length;
+}
+
+export function validatePriority(priority) {
+  return ['low', 'medium', 'high'].includes(priority);
+}
+
+export function filterByPriority(tasks, priority) {
+  return tasks.filter((task) => task.priority === priority);
 }
