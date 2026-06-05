@@ -23,3 +23,10 @@ export function addTask(tasks, title) {
 
   return [...tasks, createTask(title)];
 }
+
+export function toggleTask(task) {
+  return {
+    ...task,
+    completed: !task.completed,
+  };
+}
