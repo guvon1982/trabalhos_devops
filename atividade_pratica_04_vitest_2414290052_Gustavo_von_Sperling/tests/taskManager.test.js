@@ -13,6 +13,7 @@ import {
   validatePriority,
   filterByPriority,
   isDuplicate,
+  sortTasks,
 } from '../src/taskManager.js';
 
 describe('validateTitle', () => {
@@ -382,5 +383,65 @@ describe('duplicidade de tarefas', () => {
     const tasks = addTask([], 'Estudar');
 
     expect(() => addTask(tasks, 'estudar')).toThrow('Tarefa duplicada');
+  });
+});
+
+describe('sortTasks', () => {
+  it('deve ordenar tarefas pendentes antes das concluidas', () => {
+    const tasks = [
+      { id: 1, title: 'Concluida 1', completed: true },
+      { id: 2, title: 'Pendente 1', completed: false },
+      { id: 3, title: 'Concluida 2', completed: true },
+      { id: 4, title: 'Pendente 2', completed: false },
+    ];
+
+    const result = sortTasks(tasks);
+
+    expect(result.map((task) => task.title)).toEqual([
+      'Pendente 1',
+      'Pendente 2',
+      'Concluida 1',
+      'Concluida 2',
+    ]);
+  });
+
+  it('deve manter a ordem quando todas estiverem pendentes', () => {
+    const tasks = [
+      { id: 1, title: 'Pendente 1', completed: false },
+      { id: 2, title: 'Pendente 2', completed: false },
+    ];
+
+    const result = sortTasks(tasks);
+
+    expect(result.map((task) => task.title)).toEqual([
+      'Pendente 1',
+      'Pendente 2',
+    ]);
+  });
+
+  it('deve manter a ordem quando todas estiverem concluidas', () => {
+    const tasks = [
+      { id: 1, title: 'Concluida 1', completed: true },
+      { id: 2, title: 'Concluida 2', completed: true },
+    ];
+
+    const result = sortTasks(tasks);
+
+    expect(result.map((task) => task.title)).toEqual([
+      'Concluida 1',
+      'Concluida 2',
+    ]);
+  });
+
+  it('deve retornar array vazio para lista vazia', () => {
+    expect(sortTasks([])).toHaveLength(0);
+  });
+
+  it('deve retornar um novo array sem modificar o original', () => {
+    const tasks = [{ id: 1, title: 'Tarefa', completed: false }];
+    const result = sortTasks(tasks);
+
+    expect(result).not.toBe(tasks);
+    expect(tasks).toHaveLength(1);
   });
 });
