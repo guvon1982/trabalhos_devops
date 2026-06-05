@@ -22,6 +22,10 @@ export function addTask(tasks, title) {
     throw new Error('Titulo invalido');
   }
 
+  if (isDuplicate(tasks, title)) {
+    throw new Error('Tarefa duplicada');
+  }
+
   return [...tasks, createTask(title)];
 }
 
@@ -66,4 +70,10 @@ export function validatePriority(priority) {
 
 export function filterByPriority(tasks, priority) {
   return tasks.filter((task) => task.priority === priority);
+}
+
+export function isDuplicate(tasks, title) {
+  const normalizedTitle = title.trim().toLowerCase();
+
+  return tasks.some((task) => task.title.trim().toLowerCase() === normalizedTitle);
 }
