@@ -1,0 +1,17 @@
+{
+  "name": "atividade_pratica_04_vitest_2414290052_gustavo_von_sperling",
+  "version": "1.0.0",
+  "description": "Atividade pratica 04 - testes unitarios com Node.js e Vitest",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage"
+  },
+  "keywords": [],
+  "author": "Gustavo von Sperling",
+  "license": "ISC",
+  "devDependencies": {
+    "vitest": "^4.1.8"
+  }
+}
