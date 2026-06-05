@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { validateTitle, createTask } from '../src/taskManager.js';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { validateTitle, createTask, resetId } from '../src/taskManager.js';
 
 describe('validateTitle', () => {
   it('deve retornar true para titulo valido', () => {
@@ -24,6 +24,9 @@ describe('validateTitle', () => {
 });
 
 describe('createTask', () => {
+    beforeEach(() => {
+        resetId();
+    });
   it('deve criar uma tarefa com as propriedades corretas', () => {
     const task = createTask('Estudar TDD');
 
