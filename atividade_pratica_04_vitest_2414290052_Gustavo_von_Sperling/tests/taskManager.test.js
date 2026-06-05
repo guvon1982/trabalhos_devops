@@ -14,6 +14,7 @@ import {
   filterByPriority,
   isDuplicate,
   sortTasks,
+  searchTasks,
 } from '../src/taskManager.js';
 
 describe('validateTitle', () => {
@@ -443,5 +444,47 @@ describe('sortTasks', () => {
 
     expect(result).not.toBe(tasks);
     expect(tasks).toHaveLength(1);
+  });
+});
+
+describe('searchTasks', () => {
+  const tasks = [
+    { id: 1, title: 'Estudar JavaScript', completed: false },
+    { id: 2, title: 'Testar aplicacao', completed: false },
+    { id: 3, title: 'Comprar pao', completed: true },
+  ];
+
+  it('deve encontrar tarefas cujo titulo contem o texto buscado', () => {
+    const result = searchTasks(tasks, 'est');
+
+    expect(result).toHaveLength(2);
+    expect(result.map((task) => task.title)).toEqual([
+      'Estudar JavaScript',
+      'Testar aplicacao',
+    ]);
+  });
+
+  it('deve buscar ignorando maiusculas e minusculas', () => {
+    const result = searchTasks(tasks, 'EST');
+
+    expect(result).toHaveLength(2);
+  });
+
+  it('deve retornar array vazio quando nao encontrar resultados', () => {
+    const result = searchTasks(tasks, 'xyz');
+
+    expect(result).toHaveLength(0);
+  });
+
+  it('deve retornar array vazio para lista vazia', () => {
+    const result = searchTasks([], 'algo');
+
+    expect(result).toHaveLength(0);
+  });
+
+  it('deve retornar todas as tarefas quando a busca estiver vazia', () => {
+    const result = searchTasks(tasks, '');
+
+    expect(result).toHaveLength(3);
   });
 });
