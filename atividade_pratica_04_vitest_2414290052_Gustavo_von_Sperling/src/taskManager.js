@@ -15,3 +15,11 @@ export function createTask(title) {
     completed: false,
   };
 }
+
+export function addTask(tasks, title) {
+  if (!validateTitle(title)) {
+    throw new Error('Titulo invalido');
+  }
+
+  return [...tasks, createTask(title)];
+}
