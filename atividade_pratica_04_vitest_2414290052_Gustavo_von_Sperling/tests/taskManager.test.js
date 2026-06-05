@@ -7,6 +7,9 @@ import {
   toggleTask,
   removeTask,
   filterTasks,
+  countTasks,
+  countCompleted,
+  countPending,
 } from '../src/taskManager.js';
 
 describe('validateTitle', () => {
@@ -227,5 +230,77 @@ describe('filterTasks', () => {
     const result = filterTasks(tasks, 'all');
 
     expect(result).not.toBe(tasks);
+  });
+});
+
+describe('countTasks', () => {
+  it('deve retornar 0 para lista vazia', () => {
+    expect(countTasks([])).toBe(0);
+  });
+
+  it('deve retornar o total de tarefas', () => {
+    resetId();
+    let tasks = addTask([], 'Tarefa 1');
+    tasks = addTask(tasks, 'Tarefa 2');
+    tasks = addTask(tasks, 'Tarefa 3');
+
+    expect(countTasks(tasks)).toBe(3);
+  });
+});
+
+describe('countCompleted', () => {
+  let tasks;
+
+  beforeEach(() => {
+    resetId();
+    tasks = addTask([], 'Tarefa 1');
+    tasks = addTask(tasks, 'Tarefa 2');
+    tasks = addTask(tasks, 'Tarefa 3');
+    tasks = tasks.map((task) => (task.id <= 2 ? toggleTask(task) : task));
+  });
+
+  it('deve retornar 0 para lista vazia', () => {
+    expect(countCompleted([])).toBe(0);
+  });
+
+  it('deve contar corretamente as tarefas concluidas', () => {
+    expect(countCompleted(tasks)).toBe(2);
+  });
+
+  it('deve retornar 0 quando nenhuma tarefa esta concluida', () => {
+    resetId();
+    let pendingTasks = addTask([], 'Tarefa A');
+    pendingTasks = addTask(pendingTasks, 'Tarefa B');
+
+    expect(countCompleted(pendingTasks)).toBe(0);
+  });
+});
+
+describe('countPending', () => {
+  let tasks;
+
+  beforeEach(() => {
+    resetId();
+    tasks = addTask([], 'Tarefa 1');
+    tasks = addTask(tasks, 'Tarefa 2');
+    tasks = addTask(tasks, 'Tarefa 3');
+    tasks = tasks.map((task) => (task.id === 1 ? toggleTask(task) : task));
+  });
+
+  it('deve retornar 0 para lista vazia', () => {
+    expect(countPending([])).toBe(0);
+  });
+
+  it('deve contar corretamente as tarefas pendentes', () => {
+    expect(countPending(tasks)).toBe(2);
+  });
+
+  it('deve retornar 0 quando todas as tarefas estao concluidas', () => {
+    const completedTasks = tasks.map((task) => ({
+      ...task,
+      completed: true,
+    }));
+
+    expect(countPending(completedTasks)).toBe(0);
   });
 });
