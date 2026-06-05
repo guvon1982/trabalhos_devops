@@ -1,5 +1,9 @@
 let nextId = 1;
 
+export function resetId() {
+  nextId = 1;
+}
+
 export function validateTitle(title) {
   return typeof title === 'string' && title.trim().length >= 3;
 }
