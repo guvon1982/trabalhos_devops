@@ -5,6 +5,7 @@ import {
   resetId,
   addTask,
   toggleTask,
+  removeTask,
 } from '../src/taskManager.js';
 
 describe('validateTitle', () => {
@@ -130,5 +131,49 @@ describe('toggleTask', () => {
 
     expect(toggled).not.toBe(task);
     expect(task.completed).toBe(false);
+  });
+});
+
+describe('removeTask', () => {
+  let tasks;
+
+  beforeEach(() => {
+    resetId();
+    tasks = addTask([], 'Tarefa 1');
+    tasks = addTask(tasks, 'Tarefa 2');
+    tasks = addTask(tasks, 'Tarefa 3');
+  });
+
+  it('deve remover uma tarefa pelo id', () => {
+    const updated = removeTask(tasks, 2);
+
+    expect(updated).toHaveLength(2);
+    expect(updated.find((task) => task.id === 2)).toBeUndefined();
+  });
+
+  it('deve manter as outras tarefas intactas', () => {
+    const updated = removeTask(tasks, 2);
+
+    expect(updated[0].title).toBe('Tarefa 1');
+    expect(updated[1].title).toBe('Tarefa 3');
+  });
+
+  it('deve retornar um novo array sem modificar o original', () => {
+    const updated = removeTask(tasks, 1);
+
+    expect(updated).not.toBe(tasks);
+    expect(tasks).toHaveLength(3);
+  });
+
+  it('deve retornar a lista completa quando o id nao existir', () => {
+    const updated = removeTask(tasks, 999);
+
+    expect(updated).toHaveLength(3);
+  });
+
+  it('deve retornar array vazio ao remover de lista vazia', () => {
+    const updated = removeTask([], 1);
+
+    expect(updated).toHaveLength(0);
   });
 });
