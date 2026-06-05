@@ -1,5 +1,10 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { validateTitle, createTask, resetId } from '../src/taskManager.js';
+import {
+  validateTitle,
+  createTask,
+  resetId,
+  addTask,
+} from '../src/taskManager.js';
 
 describe('validateTitle', () => {
   it('deve retornar true para titulo valido', () => {
@@ -52,5 +57,40 @@ describe('createTask', () => {
     const task = createTask('  Titulo com espacos  ');
 
     expect(task.title).toBe('Titulo com espacos');
+  });
+});
+
+describe('addTask', () => {
+  beforeEach(() => {
+    resetId();
+  });
+
+  it('deve adicionar uma tarefa a uma lista vazia', () => {
+    const tasks = addTask([], 'Primeira tarefa');
+
+    expect(tasks).toHaveLength(1);
+    expect(tasks[0].title).toBe('Primeira tarefa');
+  });
+
+  it('deve adicionar uma tarefa a uma lista existente', () => {
+    let tasks = addTask([], 'Tarefa 1');
+    tasks = addTask(tasks, 'Tarefa 2');
+
+    expect(tasks).toHaveLength(2);
+    expect(tasks[1].title).toBe('Tarefa 2');
+  });
+
+  it('deve retornar um novo array sem modificar o original', () => {
+    const original = [];
+    const updated = addTask(original, 'Nova tarefa');
+
+    expect(updated).not.toBe(original);
+    expect(original).toHaveLength(0);
+  });
+
+  it('deve lancar erro para titulo invalido', () => {
+    expect(() => addTask([], '')).toThrow('Titulo invalido');
+    expect(() => addTask([], null)).toThrow('Titulo invalido');
+    expect(() => addTask([], 'ab')).toThrow('Titulo invalido');
   });
 });
